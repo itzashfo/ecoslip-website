@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECOSLIP | Hydrate. Everywhere.</title>
+  <meta name="description" content="ECOSLIP reusable water bottles. Sustainable style. Everyday performance.">
+  <style>
+    :root{
+      --green:#4f9f32; --green2:#2f7f3a; --blue:#0d5b9e;
+      --navy:#10233f; --light:#f5faf4; --muted:#667085; --white:#fff;
+      --shadow:0 12px 35px rgba(16,35,63,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--navy);background:#fff;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    .topbar{background:linear-gradient(90deg,var(--green2),var(--green));color:white;text-align:center;padding:9px 15px;font-size:13px;font-weight:700}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid #edf0ed}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:25px;letter-spacing:-1px}
+    .brand-mark{width:42px;height:48px;position:relative}
+    .brand-mark svg{width:100%;height:100%}
+    .brand span{color:var(--green)}
+    .brand b{color:var(--blue)}
+    nav{display:flex;gap:30px;font-size:15px;font-weight:600}
+    nav a:hover{color:var(--green)}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .icon-btn{border:0;background:#f3f7f2;border-radius:50%;width:40px;height:40px;cursor:pointer}
+    .cart-count{display:inline-grid;place-items:center;background:var(--green);color:#fff;border-radius:50%;min-width:19px;height:19px;font-size:11px;margin-left:-18px;margin-top:-22px}
+    .hero{min-height:650px;background:linear-gradient(120deg,#f8fcf7 0%,#eef8f4 47%,#e8f3f8 100%);display:grid;grid-template-columns:1fr 1.15fr;align-items:center;overflow:hidden}
+    .hero-copy{max-width:1200px;width:100%;margin:auto;padding:70px 30px 70px 7vw}
+    .eyebrow{color:var(--green2);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:13px}
+    h1{font-size:clamp(52px,6vw,82px);line-height:.98;letter-spacing:-4px;margin:15px 0 24px}
+    h1 span{color:var(--green)}
+    .hero-copy p{font-size:20px;color:#536174;max-width:540px;margin-bottom:30px}
+    .buttons{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{border:0;border-radius:12px;padding:14px 24px;font-weight:800;cursor:pointer;transition:.2s;display:inline-block}
+    .btn-primary{background:var(--green);color:white;box-shadow:0 8px 20px rgba(79,159,50,.22)}
+    .btn-primary:hover{transform:translateY(-2px);background:#448d2a}
+    .btn-outline{border:1.5px solid var(--green);background:white;color:var(--green2)}
+    .hero-image{height:100%;min-height:650px;display:flex;align-items:center;justify-content:center;padding:35px}
+    .hero-image img{width:min(100%,760px);max-height:610px;object-fit:cover;border-radius:28px;box-shadow:var(--shadow)}
+    .features{display:grid;grid-template-columns:repeat(5,1fr);max-width:1200px;margin:auto;padding:30px 24px;border-bottom:1px solid #edf0ed;gap:10px}
+    .feature{text-align:center;padding:8px 12px;border-right:1px solid #e8ece8}
+    .feature:last-child{border-right:0}
+    .feature .emoji{font-size:27px}
+    .feature h3{font-size:14px;margin-top:5px}
+    .feature p{font-size:12px;color:var(--muted)}
+    section{padding:90px 24px}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 45px}
+    .section-head h2{font-size:44px;letter-spacing:-2px;margin:7px 0}
+    .section-head p{color:var(--muted)}
+    .products{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+    .product{border:1px solid #e9eee9;border-radius:18px;padding:16px;background:white;transition:.2s}
+    .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .bottle{height:250px;border-radius:14px;background:#f8faf8;display:grid;place-items:center;margin-bottom:16px;overflow:hidden}
+    .mini-bottle{width:92px;height:205px;border-radius:28px 28px 24px 24px;position:relative;box-shadow:inset -10px 0 18px rgba(0,0,0,.08),0 10px 18px rgba(0,0,0,.12)}
+    .mini-bottle:before{content:"";position:absolute;width:52px;height:28px;left:20px;top:-20px;border-radius:10px 10px 5px 5px;background:inherit;box-shadow:0 -4px 0 rgba(0,0,0,.06)}
+    .mini-bottle:after{content:"ECOSLIP";position:absolute;left:0;right:0;top:90px;text-align:center;font-size:11px;font-weight:900;color:white;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+    .white{background:#f1f1ee}.black{background:#262a2d}.blue{background:#173c67}.green{background:#778c6b}.pink{background:#e8b7b1}
+    .white:after{color:#1c6199;text-shadow:none}
+    .product h3{font-size:16px}.product .price{font-weight:900;font-size:18px;margin:4px 0 12px}.product button{width:100%}
+    .story{background:var(--light);display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .story-card{max-width:1100px;margin:auto}
+    .story h2{font-size:48px;line-height:1.05;letter-spacing:-2px;margin:10px 0 18px}
+    .story p{color:#5f6d63;max-width:570px;margin-bottom:20px}
+    .values{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .value{background:white;padding:22px;border-radius:18px;border:1px solid #e5ece5}
+    .value strong{display:block;margin-bottom:5px}.value span{color:var(--muted);font-size:14px}
+    .cta{background:linear-gradient(120deg,var(--navy),#154f72);color:white;text-align:center}
+    .cta p{color:#d9e5ed;max-width:620px;margin:10px auto 25px}
+    footer{background:#0b1b2e;color:#dce6ef;padding:50px 24px}
+    .footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+    footer small{color:#91a3b5}
+    .modal{position:fixed;inset:0;background:rgba(7,20,30,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+    .modal.show{display:flex}
+    .modal-box{background:white;border-radius:22px;padding:28px;max-width:480px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+    .modal-box h2{margin-bottom:8px}.modal-box p{color:var(--muted);margin-bottom:18px}
+    .close{float:right;border:0;background:#eef2ef;border-radius:50%;width:34px;height:34px;cursor:pointer}
+    .cart-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+    @media(max-width:900px){
+      nav{display:none}.hero{grid-template-columns:1fr}.hero-copy{padding:65px 24px 25px}.hero-image{min-height:auto;padding:25px}.features{grid-template-columns:repeat(2,1fr)}.feature:nth-child(2){border-right:0}.products{grid-template-columns:repeat(2,1fr)}.story{grid-template-columns:1fr}.story-card{max-width:700px}.values{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      h1{font-size:52px;letter-spacing:-3px}.features{grid-template-columns:1fr}.feature{border-right:0;border-bottom:1px solid #e8ece8;padding-bottom:16px}.products{grid-template-columns:1fr 1fr;gap:10px}.product{padding:10px}.bottle{height:200px}.mini-bottle{transform:scale(.8)}section{padding:65px 16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">🌿 FREE SHIPPING ON ORDERS OVER $50</div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home" aria-label="ECOSLIP home">
+        <div class="brand-mark">
+          <svg viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 4C26 27 14 40 14 57c0 17 11 29 26 29s26-12 26-29C66 40 54 27 40 4Z" fill="none" stroke="#1594d1" stroke-width="8"/>
+            <path d="M39 45C24 48 16 58 18 70c3 14 17 18 30 11-8-5-13-13-9-22Z" fill="#58ad32"/>
+            <path d="M22 57c4 14 12 21 25 24" fill="none" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+        <div><span>ECO</span><b>SLIP</b></div>
+      </a>
+      <nav>
+        <a href="#home">Home</a><a href="#shop">Shop</a><a href="#story">Our Story</a>
+        <a href="#sustainability">Sustainability</a><a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="openCart()" title="Shopping cart">🛒</button>
+        <span id="cartCount" class="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Reusable. Responsible. Ready.</div>
+        <h1>Hydrate.<br><span>Everywhere.</span></h1>
+        <p>Sustainable style. Everyday performance. ECOSLIP bottles are designed for hydration on the move while keeping the planet in mind.</p>
+        <div class="buttons">
+          <a href="#shop" class="btn btn-primary">Shop Now</a>
+          <a href="#story" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/ecoslip-bottles.png" alt="ECOSLIP reusable bottles in different colors">
+      </div>
+    </section>
+
+    <div class="features">
+      <div class="feature"><div class="emoji">🌱</div><h3>Eco Friendly</h3><p>Made for reusable living</p></div>
+      <div class="feature"><div class="emoji">💧</div><h3>Leak Resistant</h3><p>Built for everyday carry</p></div>
+      <div class="feature"><div class="emoji">❄️</div><h3>Keeps Cold</h3><p>Great for cool drinks</p></div>
+      <div class="feature"><div class="emoji">🔥</div><h3>Keeps Hot</h3><p>For warm drinks too</p></div>
+      <div class="feature"><div class="emoji">🎒</div><h3>Portable</h3><p>Made to go anywhere</p></div>
+    </div>
+
+    <section id="shop">
+      <div class="section-head">
+        <div class="eyebrow">Choose your style</div>
+        <h2>Shop by Color</h2>
+        <p>Pick the ECOSLIP that matches your everyday adventure.</p>
+      </div>
+      <div class="products">
+        <article class="product"><div class="bottle"><div class="mini-bottle white"></div></div><h3>Arctic White</h3><div class="price">$24.99</div><button class="btn btn-primary" onclick="addToCart('Arctic White',24.99)">Add to Cart</button></article>
+        <article class="product"><div class="bottle"><div class="mini-bottle black"></div></div><h3>Midnight Black</h3><div class="price">$24.99</div><button class="btn btn-primary" onclick="addToCart('Midnight Black',24.99)">Add to Cart</button></article>
+        <article class="product"><div class="bottle"><div class="mini-bottle blue"></div></div><h3>Ocean Blue</h3><div class="price">$24.99</div><button class="btn btn-primary" onclick="addToCart('Ocean Blue',24.99)">Add to Cart</button></article>
+        <article class="product"><div class="bottle"><div class="mini-bottle green"></div></div><h3>Forest Green</h3><div class="price">$24.99</div><button class="btn btn-primary" onclick="addToCart('Forest Green',24.99)">Add to Cart</button></article>
+        <article class="product"><div class="bottle"><div class="mini-bottle pink"></div></div><h3>Blush Pink</h3><div class="price">$24.99</div><button class="btn btn-primary" onclick="addToCart('Blush Pink',24.99)">Add to Cart</button></article>
+      </div>
+    </section>
+
+    <section id="story" class="story">
+      <div class="story-card">
+        <div class="eyebrow">Why ECOSLIP?</div>
+        <h2>Small bottle.<br>Big responsibility.</h2>
+        <p>ECOSLIP brings together practical design and a more reusable approach to everyday hydration. The idea is simple: make the bottle you actually want to carry, refill, and use again.</p>
+        <div class="values">
+          <div class="value"><strong>♻️ Reuse more</strong><span>A reusable bottle can become part of your daily routine.</span></div>
+          <div class="value"><strong>💚 Carry better</strong><span>A clean, modern form designed for life on the move.</span></div>
+          <div class="value"><strong>💧 Hydrate daily</strong><span>Keep water close at school, work, travel, or outdoors.</span></div>
+          <div class="value"><strong>🌍 Think forward</strong><span>Better habits start with small, repeatable choices.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sustainability">
+      <div class="section-head">
+        <div class="eyebrow">Sustainability</div>
+        <h2>Designed with a lighter footprint in mind.</h2>
+        <p>ECOSLIP encourages the simple habit of carrying a reusable bottle instead of reaching for another single-use drink container.</p>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top:20px">
+      <div class="section-head">
+        <div class="eyebrow">Questions</div><h2>FAQ</h2>
+      </div>
+      <div style="max-width:800px;margin:auto;display:grid;gap:12px">
+        <details style="padding:18px;border:1px solid #e5ebe6;border-radius:14px"><summary><b>Is ECOSLIP reusable?</b></summary><p style="margin-top:10px;color:#667085">Yes. ECOSLIP is presented as a reusable everyday hydration bottle.</p></details>
+        <details style="padding:18px;border:1px solid #e5ebe6;border-radius:14px"><summary><b>What colors are available?</b></summary><p style="margin-top:10px;color:#667085">Arctic White, Midnight Black, Ocean Blue, Forest Green, and Blush Pink.</p></details>
+        <details style="padding:18px;border:1px solid #e5ebe6;border-radius:14px"><summary><b>Can I buy directly from this demo?</b></summary><p style="margin-top:10px;color:#667085">This school-project mockup includes a working cart interaction. Connect the checkout buttons to a real store/payment system when you are ready to sell.</p></details>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="section-head" style="margin-bottom:0">
+        <div class="eyebrow" style="color:#9bdc7e">ECOSLIP</div>
+        <h2 style="color:white">Your water. Your bottle. Your choice.</h2>
+        <p>Choose reusable. Carry it everywhere.</p>
+        <a href="#shop" class="btn btn-primary">Explore Bottles</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><div class="brand"><div class="brand-mark"><svg viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg"><path d="M40 4C26 27 14 40 14 57c0 17 11 29 26 29s26-12 26-29C66 40 54 27 40 4Z" fill="none" stroke="#1594d1" stroke-width="8"/><path d="M39 45C24 48 16 58 18 70c3 14 17 18 30 11-8-5-13-13-9-22Z" fill="#58ad32"/></svg></div><div><span>ECO</span><b>SLIP</b></div></div><small>Reusable hydration, designed for everyday life.</small></div>
+      <div><b>School Project Demo</b><br><small>ECOSLIP • Sustainable Product Concept</small></div>
+    </div>
+  </footer>
+
+  <div id="cartModal" class="modal" onclick="if(event.target===this)closeCart()">
+    <div class="modal-box">
+      <button class="close" onclick="closeCart()">✕</button>
+      <h2>Your ECOSLIP Cart 🛒</h2>
+      <p id="cartEmpty">Your cart is empty.</p>
+      <div id="cartItems"></div>
+      <div id="cartTotal" style="font-weight:900;font-size:20px;margin-top:18px"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="demoCheckout()">Continue to Demo Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('ecoslipCart') || '[]');
+
+    function save(){ localStorage.setItem('ecoslipCart', JSON.stringify(cart)); renderCart(); }
+    function addToCart(name, price){
+      const item = cart.find(x => x.name === name);
+      if(item) item.qty++;
+      else cart.push({name, price, qty:1});
+      save();
+      alert(name + " added to your cart!");
+    }
+    function renderCart(){
+      document.getElementById('cartCount').textContent = cart.reduce((s,x)=>s+x.qty,0);
+      const box=document.getElementById('cartItems'), empty=document.getElementById('cartEmpty'), total=document.getElementById('cartTotal');
+      box.innerHTML='';
+      if(!cart.length){empty.style.display='block';total.textContent='';return}
+      empty.style.display='none';
+      let sum=0;
+      cart.forEach((x,i)=>{
+        sum+=x.price*x.qty;
+        const row=document.createElement('div');
+        row.className='cart-row';
+        row.innerHTML=`<div><b>${x.name}</b><br><small>$${x.price.toFixed(2)} × ${x.qty}</small></div><div><button class="icon-btn" onclick="removeItem(${i})">−</button></div>`;
+        box.appendChild(row);
+      });
+      total.textContent='Total: $'+sum.toFixed(2);
+    }
+    function removeItem(i){ if(cart[i].qty>1) cart[i].qty--; else cart.splice(i,1); save(); }
+    function openCart(){ renderCart(); document.getElementById('cartModal').classList.add('show'); }
+    function closeCart(){ document.getElementById('cartModal').classList.remove('show'); }
+    function demoCheckout(){ alert('Demo checkout: connect this button to your real ECOSLIP/Shopify checkout when publishing.'); }
+    renderCart();
+  </script>
+</body>
+</html>
